@@ -15,7 +15,7 @@ This project is an updated version of a simple maze generator based on the <b>DF
   <li>Simple graphical User Interface.</li>
   <li>In-game background music.</li>
   <li>Random teleport event for each difficulty level.</li>
-  <li>Scoreboard section without saved times for now.</li>
+  <li>Scoreboard section with saved time, player name and data playing.</li>
   <li>Working timer for each gameplay.</li>
   <li>Protection against the forbidden words.</li>
   <li>Random player name generator.</li>
@@ -26,16 +26,15 @@ This project is an updated version of a simple maze generator based on the <b>DF
 <b><h2>Currently under development</h2></b>
 <ul>
   <li>Further improvements and expansion of the <b>Game Rules</b> section.</li>
-  <li>Further UI improvements - preparing game for fullscreen.</li>
+  <li>Further UI improvements - preparing game for fullscreen and make UI to look simple and clear.</li>
   <li>Implementing Fog of War mode logic.</li>
   <li>Improving Speedrun mode.</li>
   <li>Improving Map Reveal mode.</li>
-  <li>Improvements for Scoreboard section with best times for each difficulty level.</li>
-  <li>Improvements for binding player name with level difficulty, mode and achieved time during active session.</li>
   <li>Allowing objects to move independently of the grid within corridors.</li>
   <li>Possible local achivement system.</li>
   <li>Additional music tracks and sound effects.</li>
   <li>Program documentation.</li>
+  <li>Game instruction.</li>
 </ul>
 
 <h1 align="center"><b>UI & Mechanics</b></h1>
