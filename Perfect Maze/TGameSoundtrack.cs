@@ -13,17 +13,21 @@ namespace Perfect_maze
         private WaveOutEvent Waveout;
         private TLoopStream LoopStream;
         private bool disposed = false;
+        private float volume = 0.5f;
+
         public float Volume
         {
-            get => Waveout?.Volume ?? 1f;
+            get => volume;
             set
             {
+                volume = Math.Min(1f, Math.Max(0f, value));
                 if (Waveout != null)
-                    Waveout.Volume = Math.Min(1f, Math.Max(0f, value));
+                    Waveout.Volume = volume;
             }
         }
-        public void Play(string filePath, float volume = 0.5f)
+        public void Play(string filePath)
         {
+            Stop();
             FileReader = new AudioFileReader(filePath);
             LoopStream = new TLoopStream(FileReader);
             Waveout = new WaveOutEvent();
