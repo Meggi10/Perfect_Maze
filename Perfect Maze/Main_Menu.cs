@@ -63,7 +63,9 @@ namespace Perfect_maze
 
         private void button6_Click(object sender, EventArgs e)
         {
-            //...
+            Options options = new Options();
+            options.Show();
+            Hide();
         }
     }
 }
