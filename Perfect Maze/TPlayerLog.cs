@@ -25,13 +25,14 @@ namespace Perfect_maze
             Session = JsonSerializer.Deserialize<List<TPlayerSession>>(json) ?? new List<TPlayerSession>();
         }
 
-        public static void AddSession(string name, DiffLvls level, Mode mode, TimeSpan time)
+        public static void AddSession(int rank, string name, TimeSpan time)
         {
             Session.Add(new TPlayerSession
             {
+                Rank = rank,
                 Name = name,
-                Level = level,
-                Mode = mode,
+                Level = TSession.DifficultyLvl,
+                Mode = TSession.Mode,
                 Time = time,
                 PlayedAt = DateTime.Now
             });
