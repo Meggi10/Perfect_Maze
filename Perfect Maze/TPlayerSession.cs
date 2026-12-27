@@ -8,9 +8,10 @@ namespace Perfect_maze
 {
     public class TPlayerSession
     {
+        public int Rank { get; set; }
         public string Name { get; set; }
-        public DiffLvls Level { get; set; }
-        public Mode Mode { get; set; }
+        public TSession.DiffLvls Level { get; set; }
+        public TSession.Modes Mode { get; set; }
         public TimeSpan Time { get; set; }
         public DateTime PlayedAt { get; set; }
     }
