@@ -149,6 +149,12 @@
     <Compile Include="Mode.Designer.cs">
       <DependentUpon>Mode.cs</DependentUpon>
     </Compile>
+    <Compile Include="Options.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Options.Designer.cs">
+      <DependentUpon>Options.cs</DependentUpon>
+    </Compile>
     <Compile Include="PlayerNameForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -163,6 +169,12 @@
     <Compile Include="Scoreboard.Designer.cs">
       <DependentUpon>Scoreboard.cs</DependentUpon>
     </Compile>
+    <Compile Include="ScoreRow.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ScoreRow.Designer.cs">
+      <DependentUpon>ScoreRow.cs</DependentUpon>
+    </Compile>
     <Compile Include="TAlgorithm.cs" />
     <Compile Include="TBoard.cs">
       <SubType>UserControl</SubType>
@@ -171,6 +183,7 @@
       <DependentUpon>TBoard.cs</DependentUpon>
     </Compile>
     <Compile Include="TCell.cs" />
+    <Compile Include="TGameSettings.cs" />
     <Compile Include="TMapRevealManager.cs" />
     <Compile Include="TGameSoundtrack.cs" />
     <Compile Include="THelpers.cs" />
@@ -203,6 +216,9 @@
     <EmbeddedResource Include="Mode.resx">
       <DependentUpon>Mode.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Options.resx">
+      <DependentUpon>Options.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="PlayerNameForm.resx">
       <DependentUpon>PlayerNameForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -220,6 +236,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Data_\ForbiddenWords.json" />
     <EmbeddedResource Include="Data_\NickNames.json" />
+    <EmbeddedResource Include="ScoreRow.resx">
+      <DependentUpon>ScoreRow.cs</DependentUpon>
+    </EmbeddedResource>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
