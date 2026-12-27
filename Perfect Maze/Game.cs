@@ -9,13 +9,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.TaskbarClock;
 
 namespace Perfect_maze
 {
     public partial class Game : Form
     {
-        private readonly TGameSoundtrack Track = new TGameSoundtrack();
+        //private readonly TGameSoundtrack Track = new TGameSoundtrack();
         //private readonly TSyntezator Syntezator = new TSyntezator();
         private Stopwatch watch = new Stopwatch();
         private bool reverseFlag = false;
@@ -35,7 +34,8 @@ namespace Perfect_maze
                 timer2.Stop();
                 label8.Text = "00:00.000";
             };
-            Track.Play("Tracks/Project_73.mp3", volume: 0.1f);
+            TGameSettings.Soundtrack.Play("Tracks/Project_73.mp3");
+            TGameSettings.Soundtrack.Volume = TGameSettings.IsMuted ? 0f : TGameSettings.SavedVolume;
             tBoard1.PlayerMove += StartGameTimer;
             label10.Text += TSession.PlayerName;
             label13.Text += THelpers.GetDisplayName(TSession.Mode);
@@ -111,7 +111,7 @@ namespace Perfect_maze
                  MessageBoxIcon.Question);
             if (result == DialogResult.Yes)
             {
-                Track.Stop();
+                TGameSettings.Soundtrack.Stop();
                 TSession.Clear();
                 Main_Menu form2 = new Main_Menu();
                 form2.Show();
@@ -123,22 +123,19 @@ namespace Perfect_maze
         {
             if (IsGameRunning)
             {
-                label8.Text = watch.Elapsed.ToString(@"mm\:ss\.fff");
+                label8.Text = watch.Elapsed.ToString(@"mm\:ss\:fff");
                 tBoard1.time = (float)watch.Elapsed.TotalSeconds;
                 if (tBoard1.StartCell == tBoard1.EndCell && tBoard1.EventCell.Count == 0)
                 {
                     watch.Stop();
                     timer2.Stop();
                     IsGameRunning = false;
-                    label8.Text = watch.Elapsed.ToString(@"mm\:ss\.fff");
+                    label8.Text = watch.Elapsed.ToString(@"mm\:ss\:fff");
+                    TPlayerLog.Load();
+                    TPlayerLog.AddSession(0, TSession.PlayerName, TimeSpan.FromSeconds(tBoard1.time));
                 }
                 tBoard1.Invalidate();
             }
-        }
-
-        private void label3_Click(object sender, EventArgs e)
-        {
-
         }
     }
 }
