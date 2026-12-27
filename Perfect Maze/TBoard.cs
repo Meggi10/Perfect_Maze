@@ -36,7 +36,8 @@ namespace Perfect_maze
         private static readonly Brush EventBrush = new SolidBrush(Color.Red);
         private Brush ForeBrush = new SolidBrush(Color.Black);
         private const int SnakeLength = 4;
-        private static readonly Brush[] FadeBrush = Enumerable.Range(0, 11).Select(i => (Brush)new SolidBrush(Color.FromArgb(i * 25, Color.DeepSkyBlue))).ToArray();
+        private static readonly Brush[] FadeBrush = Enumerable.Range(0, 11).Select
+            (i => (Brush)new SolidBrush(Color.FromArgb(i * 25, Color.DeepSkyBlue))).ToArray();
         public int PathCount;
         public int score = 0;
         public int AnimAlgoritmStep = 0;
@@ -139,7 +140,7 @@ namespace Perfect_maze
                 if (StartCell == EndCell && EventCell.Count == 0)
                 {
                     MessageBox.Show("Congratulations!\nYour time: " +
-                        TimeSpan.FromSeconds(time).ToString(@"mm\:ss\.fff"), "Maze solved!");
+                        TimeSpan.FromSeconds(time).ToString(@"mm\:ss"), "Maze solved!");
                     score = 0;
                     ScoreChanged?.Invoke(score);
                     Reset();
@@ -281,7 +282,6 @@ namespace Perfect_maze
             {
                 if (HiddenMap && !MapReveal.IsVisible(events.X, events.Y))
                     continue;
-
                 e.Graphics.FillRectangle(EventBrush, new RectangleF(events.X, events.Y, chamberSize, chamberSize));
             }
         }
