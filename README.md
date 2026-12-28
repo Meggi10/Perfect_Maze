@@ -11,27 +11,27 @@ This project is an updated version of a simple maze generator based on the <b>DF
   <li>Event cells that increase the player's score.</li>
   <li>Locked exit that unlocks only after all event cells have been collected.</li>
   <li>Escape path visualization using <b>BFS (Breadth-First Search)</b> and <b>A*</b> algorithms.</li>
-  <li>Difficulty level selection before jump into the game.</li>
+  <li>Difficulty level (<b>Easy</b>, <b>Normal</b>, <b>Hard</b>) and game mode selection before jump into the game.</li>
   <li>Simple graphical User Interface.</li>
-  <li>In-game background music.</li>
+  <li>In-game background music (<b>NAudio</b>) with an <b>Options</b> menu featuring real-time volume control and mute toggle.</li>
   <li>Random teleport event for each difficulty level.</li>
-  <li>Scoreboard section with saved time, player name and data playing.</li>
-  <li>Working timer for each gameplay.</li>
+  <li>Interactive <b>TOP 10 Scoreboard</b> built with custom <b>UserControl</b> rows, displaying rank, player name, completion time, and date — dynamically filtered by game mode and difficulty level.</li>
+  <li>Working high-precision timer (<b>Stopwatch</b>) for each gameplay.</li>
   <li>Protection against the forbidden words.</li>
   <li>Random player name generator.</li>
-  <li>Player sessions to enable saving — saving is not implemented yet.</li>
-  <li>Option to select one of three available modes: Speedrun (the mode do not have any logic implemented yet), Map Reveal or Fog of War (the mode do not have any logic implemented yet).</li>
+  <li>Persistent player sessions saved and loaded via <b>JSON</b>.</li>
+  <li>Option to select one of three available modes: <b>Speedrun</b> (the mode does not have any logic implemented yet), <b>Map Reveal</b> or <b>Fog of War</b> (the mode does not have any logic implemented yet).</li>
 </ul>
 
 <b><h2>Currently under development</h2></b>
 <ul>
   <li>Further improvements and expansion of the <b>Game Rules</b> section.</li>
   <li>Further UI improvements - preparing game for fullscreen and make UI to look simple and clear.</li>
-  <li>Implementing Fog of War mode logic.</li>
-  <li>Improving Speedrun mode.</li>
-  <li>Improving Map Reveal mode.</li>
+  <li>Implementing <b>Fog of War</b> mode logic.</li>
+  <li>Improving <b>Speedrun</b> mode.</li>
+  <li>Improving <b>Map Reveal</b> mode.</li>
   <li>Allowing objects to move independently of the grid within corridors.</li>
-  <li>Possible local achivement system.</li>
+  <li>Possible local achievement system.</li>
   <li>Additional music tracks and sound effects.</li>
   <li>Program documentation.</li>
   <li>Game instruction.</li>
