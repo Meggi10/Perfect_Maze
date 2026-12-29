@@ -37,7 +37,9 @@
             this.label3 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.panel2 = new System.Windows.Forms.Panel();
             this.panel1.SuspendLayout();
+            this.panel2.SuspendLayout();
             this.SuspendLayout();
             // 
             // label1
@@ -55,7 +57,7 @@
             // 
             this.radioButton1.AutoSize = true;
             this.radioButton1.Font = new System.Drawing.Font("Microsoft Sans Serif", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.radioButton1.Location = new System.Drawing.Point(145, 106);
+            this.radioButton1.Location = new System.Drawing.Point(141, 11);
             this.radioButton1.Name = "radioButton1";
             this.radioButton1.Size = new System.Drawing.Size(93, 35);
             this.radioButton1.TabIndex = 3;
@@ -68,7 +70,7 @@
             // 
             this.radioButton2.AutoSize = true;
             this.radioButton2.Font = new System.Drawing.Font("Microsoft Sans Serif", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.radioButton2.Location = new System.Drawing.Point(586, 106);
+            this.radioButton2.Location = new System.Drawing.Point(582, 11);
             this.radioButton2.Name = "radioButton2";
             this.radioButton2.Size = new System.Drawing.Size(127, 35);
             this.radioButton2.TabIndex = 4;
@@ -81,7 +83,7 @@
             // 
             this.radioButton3.AutoSize = true;
             this.radioButton3.Font = new System.Drawing.Font("Microsoft Sans Serif", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.radioButton3.Location = new System.Drawing.Point(1038, 106);
+            this.radioButton3.Location = new System.Drawing.Point(1034, 11);
             this.radioButton3.Name = "radioButton3";
             this.radioButton3.Size = new System.Drawing.Size(91, 35);
             this.radioButton3.TabIndex = 5;
@@ -92,9 +94,10 @@
             // 
             // button3
             // 
+            this.button3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)));
             this.button3.Cursor = System.Windows.Forms.Cursors.Hand;
             this.button3.Font = new System.Drawing.Font("Microsoft Sans Serif", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.button3.Location = new System.Drawing.Point(466, 464);
+            this.button3.Location = new System.Drawing.Point(454, 21);
             this.button3.Name = "button3";
             this.button3.Padding = new System.Windows.Forms.Padding(3);
             this.button3.Size = new System.Drawing.Size(351, 60);
@@ -108,7 +111,7 @@
             this.label2.BackColor = System.Drawing.Color.MediumSeaGreen;
             this.label2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 36F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.label2.Location = new System.Drawing.Point(12, 144);
+            this.label2.Location = new System.Drawing.Point(8, 49);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(391, 282);
             this.label2.TabIndex = 15;
@@ -120,7 +123,7 @@
             this.label3.BackColor = System.Drawing.Color.Gold;
             this.label3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 36F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.label3.Location = new System.Drawing.Point(445, 144);
+            this.label3.Location = new System.Drawing.Point(441, 49);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(391, 282);
             this.label3.TabIndex = 16;
@@ -132,7 +135,7 @@
             this.label4.BackColor = System.Drawing.Color.OrangeRed;
             this.label4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 36F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(238)));
-            this.label4.Location = new System.Drawing.Point(872, 144);
+            this.label4.Location = new System.Drawing.Point(869, 49);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(391, 282);
             this.label4.TabIndex = 17;
@@ -141,18 +144,26 @@
             // 
             // panel1
             // 
-            this.panel1.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
+            this.panel1.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.panel1.Controls.Add(this.label4);
             this.panel1.Controls.Add(this.label2);
             this.panel1.Controls.Add(this.label3);
             this.panel1.Controls.Add(this.radioButton1);
             this.panel1.Controls.Add(this.radioButton2);
-            this.panel1.Controls.Add(this.button3);
             this.panel1.Controls.Add(this.radioButton3);
-            this.panel1.Location = new System.Drawing.Point(6, 88);
+            this.panel1.Location = new System.Drawing.Point(-1, 104);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1269, 559);
+            this.panel1.Size = new System.Drawing.Size(1269, 370);
             this.panel1.TabIndex = 18;
+            // 
+            // panel2
+            // 
+            this.panel2.Controls.Add(this.button3);
+            this.panel2.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.panel2.Location = new System.Drawing.Point(0, 548);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(1275, 100);
+            this.panel2.TabIndex = 19;
             // 
             // DiffLvls
             // 
@@ -161,6 +172,7 @@
             this.ClientSize = new System.Drawing.Size(1275, 648);
             this.ControlBox = false;
             this.Controls.Add(this.panel1);
+            this.Controls.Add(this.panel2);
             this.Controls.Add(this.label1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "DiffLvls";
@@ -170,6 +182,7 @@
             this.Load += new System.EventHandler(this.DiffLvls_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
+            this.panel2.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -185,5 +198,6 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Panel panel2;
     }
 }
