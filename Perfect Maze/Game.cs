@@ -123,14 +123,14 @@ namespace Perfect_maze
         {
             if (IsGameRunning)
             {
-                label8.Text = watch.Elapsed.ToString(@"mm\:ss\:fff");
+                label8.Text = watch.Elapsed.ToString(@"mm\:ss\.fff");
                 tBoard1.time = (float)watch.Elapsed.TotalSeconds;
                 if (tBoard1.StartCell == tBoard1.EndCell && tBoard1.EventCell.Count == 0)
                 {
                     watch.Stop();
                     timer2.Stop();
                     IsGameRunning = false;
-                    label8.Text = watch.Elapsed.ToString(@"mm\:ss\:fff");
+                    label8.Text = watch.Elapsed.ToString(@"mm\:ss\.fff");
                     TPlayerLog.Load();
                     TPlayerLog.AddSession(0, TSession.PlayerName, TimeSpan.FromSeconds(tBoard1.time));
                 }
