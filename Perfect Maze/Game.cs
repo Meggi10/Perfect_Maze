@@ -14,8 +14,6 @@ namespace Perfect_maze
 {
     public partial class Game : Form
     {
-        //private readonly TGameSoundtrack Track = new TGameSoundtrack();
-        //private readonly TSyntezator Syntezator = new TSyntezator();
         private Stopwatch watch = new Stopwatch();
         private bool reverseFlag = false;
         private bool algorithmFlag = false;
