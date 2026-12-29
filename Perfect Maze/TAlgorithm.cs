@@ -80,6 +80,18 @@ namespace Perfect_maze
             }
             return null;
         }
+        private static List<TCell> ReconstructPath(Dictionary<TCell, TCell> cameFrom, TCell goal)
+        {
+            var path = new List<TCell> { goal };
+            var current = goal;
+            while (cameFrom.ContainsKey(current))
+            {
+                current = cameFrom[current];
+                path.Add(current);
+            }
+            path.Reverse();
+            return path;
+        }
         public static List<TCell> GenerationMazeDFS(TCell[,] cells, int n, TCell startCell, Random rnd)
         {
             var depthCells = new List<TCell>();
@@ -99,9 +111,7 @@ namespace Perfect_maze
                     {
                         var neighbour = cells[neighX, neighY];
                         if (neighbour.Connected.Count == 0)
-                        {
                             freeCells.Add(neighbour);
-                        }
                     }
                 }
                 if (freeCells.Count > 0)
@@ -120,6 +130,7 @@ namespace Perfect_maze
             }
             return path;
         }
+
         public static List<Point> Bresenham(int x0, int y0, int x1, int y1)
         {
             var points = new List<Point>();
@@ -147,18 +158,6 @@ namespace Perfect_maze
                 }
             }
             return points;
-        }
-        private static List<TCell> ReconstructPath(Dictionary<TCell, TCell> cameFrom, TCell goal)
-        {
-            var path = new List<TCell> { goal };
-            var current = goal;
-            while (cameFrom.ContainsKey(current))
-            {
-                current = cameFrom[current];
-                path.Add(current);
-            }
-            path.Reverse();
-            return path;
         }
     }
 }
