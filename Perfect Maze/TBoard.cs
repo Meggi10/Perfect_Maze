@@ -38,13 +38,22 @@ namespace Perfect_maze
         private const int SnakeLength = 4;
         private static readonly Brush[] FadeBrush = Enumerable.Range(0, 11).Select
             (i => (Brush)new SolidBrush(Color.FromArgb(i * 25, Color.DeepSkyBlue))).ToArray();
+        private readonly Brush DimForeBrush = new SolidBrush(Color.FromArgb(70, Color.Black));
+        private readonly Brush DimReverseBrush = new SolidBrush(Color.FromArgb(70, Color.Gray));
+        private readonly Color FogColor = Color.FromArgb(245, 15, 20, 30);
+        private readonly SolidBrush SolidFogBrush = new SolidBrush(Color.FromArgb(245, 15, 20, 30));
+        private readonly GraphicsPath LanternPath;
+        private readonly PathGradientBrush LanternBrush;
+        private readonly Region FogRegion = new Region();
+        private readonly Color[] FogSurroundColors = { Color.FromArgb(245, 15, 20, 30) };
+        private const float LightRadius = 1.5f;
         public int PathCount;
         public int score = 0;
         public int AnimAlgoritmStep = 0;
         public float time;
         private bool IsTeleport;
         private bool FirstMove = true;
-        public TMapRevealManager MapReveal;
+        public TMapMode MapMode;
         public bool Reverse { get; set; } = false;
         public bool AlgoAnimDone => AnimAlgoritmStep >= algorithmPath.Count + SnakeLength;
         public TBoard()
@@ -52,6 +61,12 @@ namespace Perfect_maze
             InitializeComponent();
             DoubleBuffered = true;
             Build();
+            LanternPath = new GraphicsPath();
+            LanternPath.AddEllipse(-LightRadius, -LightRadius, LightRadius * 2, LightRadius * 2);
+            LanternBrush = new PathGradientBrush(LanternPath);
+            LanternBrush.CenterColor = Color.FromArgb(0, 15, 20, 30);
+            LanternBrush.SurroundColors = new[] { FogColor };
+            LanternBrush.FocusScales = new PointF(0.2f, 0.2f);
         }
 
         public void Build()
@@ -72,13 +87,15 @@ namespace Perfect_maze
             score = 0;
             ScoreChanged?.Invoke(score);
 
-            if (TSession.Mode == TSession.Modes.MapReveal)
+            if (TSession.Mode == TSession.Modes.MapReveal || TSession.Mode == TSession.Modes.FogOfWar)
             {
-                MapReveal = new TMapRevealManager(N, r: 3);
-                MapReveal.RevealArea(StartCell.X, StartCell.Y, Cells);
+                bool IsFogOfWar = TSession.Mode == TSession.Modes.FogOfWar;
+                int radius = IsFogOfWar ? 1 : 3;
+                MapMode = new TMapMode(N, radius, IsFogOfWar);
+                MapMode.RevealArea(StartCell.X, StartCell.Y, Cells);
             }
             else
-                MapReveal = null;
+                MapMode = null;
         }
 
         protected override void OnPreviewKeyDown(PreviewKeyDownEventArgs e)
@@ -117,7 +134,7 @@ namespace Perfect_maze
                         PlayerMove?.Invoke();
                     }
                     StartCell = neighbour;
-                    MapReveal?.RevealArea(StartCell.X, StartCell.Y, Cells);
+                    MapMode?.RevealArea(StartCell.X, StartCell.Y, Cells);
                     if (EventCell.Contains(StartCell) && neighbour != EndCell)
                     {
                         IsTeleport = SpecialCell.Contains(StartCell);
@@ -199,13 +216,15 @@ namespace Perfect_maze
             Path = TAlgorithm.GenerationMazeDFS(Cells, N, StartCell, Rnd);
             PathCount = Path.Count - 1;
             FirstMove = true;
-            if (TSession.Mode == TSession.Modes.MapReveal)
+            if (TSession.Mode == TSession.Modes.MapReveal || TSession.Mode == TSession.Modes.FogOfWar)
             {
-                MapReveal = new TMapRevealManager(N, r: 3);
-                MapReveal.RevealArea(StartCell.X, StartCell.Y, Cells);
+                bool IsFog = TSession.Mode == TSession.Modes.FogOfWar;
+                int radius = IsFog ? 1 : 3;
+                MapMode = new TMapMode(N, radius, IsFog);
+                MapMode.RevealArea(StartCell.X, StartCell.Y, Cells);
             }
             else
-                MapReveal = null;
+                MapMode = null;
         }
 
         protected override void OnForeColorChanged(EventArgs e)
@@ -236,6 +255,20 @@ namespace Perfect_maze
             return rc;
         }
 
+        private void DrawLanternFog(Graphics g)
+        {
+            float centerX = StartCell.X + chamberSize / 2f;
+            float centerY = StartCell.Y + chamberSize / 2f;
+            var state = g.Save();
+            g.TranslateTransform(centerX, centerY);
+            FogRegion.MakeEmpty();
+            FogRegion.Union(new RectangleF(-centerX - 1, -centerY - 1, N + 2, N + 2));
+            FogRegion.Exclude(LanternPath);
+            g.FillRegion(SolidFogBrush, FogRegion);
+            g.FillPath(LanternBrush, LanternPath);
+            g.Restore(state);
+        }
+
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
@@ -244,23 +277,43 @@ namespace Perfect_maze
             var offset = (1 - chamberSize) / 2;
             e.Graphics.ScaleTransform(cellW, cellH);
             e.Graphics.TranslateTransform(offset, offset);
-            bool HiddenMap = MapReveal != null;
+            bool HiddenMap = MapMode != null;
             if (Reverse)
             {
                 for (int i = 1; i < Path.Count; i++)
                 {
-                    if (HiddenMap && (!MapReveal.IsVisible(Path[i - 1].X, Path[i - 1].Y) || !MapReveal.IsVisible(Path[i].X, Path[i].Y)))
-                        continue;
+                    if (HiddenMap)
+                    {
+                        var v1 = MapMode.GetVisibility(Path[i - 1].X, Path[i - 1].Y);
+                        var v2 = MapMode.GetVisibility(Path[i].X, Path[i].Y);
+                        if (v1 == CellVisibility.Unexplored || v2 == CellVisibility.Unexplored)
+                            continue;
 
-                    e.Graphics.FillRectangle(ReverseBrush, SegmentRect(Path[i - 1], Path[i], chamberSize));
+                        var brush = (v1 == CellVisibility.Visible && v2 == CellVisibility.Visible) ? ReverseBrush : DimReverseBrush;
+                        e.Graphics.FillRectangle(brush, SegmentRect(Path[i - 1], Path[i], chamberSize));
+                    }
+                    else
+                    {
+                        e.Graphics.FillRectangle(ReverseBrush, SegmentRect(Path[i - 1], Path[i], chamberSize));
+                    }
                 }
             }
             for (int i = 1; i < PathCount; i++)
             {
-                if (HiddenMap && (!MapReveal.IsVisible(Path[i - 1].X, Path[i - 1].Y) || !MapReveal.IsVisible(Path[i].X, Path[i].Y)))
-                    continue;
+                if (HiddenMap)
+                {
+                    var v1 = MapMode.GetVisibility(Path[i - 1].X, Path[i - 1].Y);
+                    var v2 = MapMode.GetVisibility(Path[i].X, Path[i].Y);
+                    if (v1 == CellVisibility.Unexplored || v2 == CellVisibility.Unexplored)
+                        continue;
 
-                e.Graphics.FillRectangle(ForeBrush, SegmentRect(Path[i - 1], Path[i], chamberSize));
+                    var brush = (v1 == CellVisibility.Visible && v2 == CellVisibility.Visible) ? ForeBrush : DimForeBrush;
+                    e.Graphics.FillRectangle(brush, SegmentRect(Path[i - 1], Path[i], chamberSize));
+                }
+                else
+                {
+                    e.Graphics.FillRectangle(ForeBrush, SegmentRect(Path[i - 1], Path[i], chamberSize));
+                }
             }
             if (algorithmPath.Count > 1)
             {
@@ -274,16 +327,17 @@ namespace Perfect_maze
                     e.Graphics.FillRectangle(FadeBrush[alpha], SegmentRect(algorithmPath[i - 1], algorithmPath[i], chamberSize));
                 }
             }
-            if (!HiddenMap || MapReveal.IsVisible(EndCell.X, EndCell.Y))
+            if (!HiddenMap || MapMode.IsVisible(EndCell.X, EndCell.Y))
                 e.Graphics.FillRectangle(EndBrush, new RectangleF(EndCell.X, EndCell.Y, chamberSize, chamberSize));
             e.Graphics.FillRectangle(StartBrush, new RectangleF(StartCell.X, StartCell.Y, chamberSize, chamberSize));
-
             foreach (var events in EventCell)
             {
-                if (HiddenMap && !MapReveal.IsVisible(events.X, events.Y))
+                if (HiddenMap && !MapMode.IsVisible(events.X, events.Y))
                     continue;
                 e.Graphics.FillRectangle(EventBrush, new RectangleF(events.X, events.Y, chamberSize, chamberSize));
             }
+            if (TSession.Mode == TSession.Modes.FogOfWar)
+                DrawLanternFog(e.Graphics);
         }
     }
 }
