@@ -14,6 +14,7 @@ namespace Perfect_maze
         private TLoopStream LoopStream;
         private bool disposed = false;
         private float volume = 0.5f;
+        private string currentFilePath = string.Empty;
 
         public float Volume
         {
@@ -27,7 +28,11 @@ namespace Perfect_maze
         }
         public void Play(string filePath)
         {
+            if (Waveout != null &&
+                Waveout.PlaybackState == PlaybackState.Playing && currentFilePath == filePath)
+                return;
             Stop();
+            currentFilePath = filePath;
             FileReader = new AudioFileReader(filePath);
             LoopStream = new TLoopStream(FileReader);
             Waveout = new WaveOutEvent();
@@ -44,6 +49,7 @@ namespace Perfect_maze
             Waveout = null;
             LoopStream = null;
             FileReader = null;
+            currentFilePath = string.Empty;
         }
         public void Pause() => Waveout?.Pause();
         public void Resume() => Waveout?.Play();
