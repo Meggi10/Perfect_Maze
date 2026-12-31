@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Credits));
             this.button1 = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
@@ -75,11 +76,10 @@
             this.richTextBox1.Name = "richTextBox1";
             this.richTextBox1.ReadOnly = true;
             this.richTextBox1.ScrollBars = System.Windows.Forms.RichTextBoxScrollBars.Vertical;
-            this.richTextBox1.Size = new System.Drawing.Size(1256, 817);
+            this.richTextBox1.Size = new System.Drawing.Size(1256, 717);
             this.richTextBox1.TabIndex = 8;
             this.richTextBox1.TabStop = false;
-            this.richTextBox1.Text = "Credits\n\nProgramming\nMagdalena Leśniewska\n\nBased on “Animacje i Gry Komputerowe” " +
-    "course\nInstructor: Robert Świta\n\nMusic\nMaksym Kulchytskyi";
+            this.richTextBox1.Text = resources.GetString("richTextBox1.Text");
             // 
             // Credits
             // 
@@ -87,9 +87,9 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1256, 817);
             this.ControlBox = false;
+            this.Controls.Add(this.richTextBox1);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
-            this.Controls.Add(this.richTextBox1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "Credits";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
