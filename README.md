@@ -30,7 +30,7 @@ This project is an updated version of a simple maze generator based on the <b>DF
   <li>Improving <b>Fog of War</b> mode logic.</li>
   <li>Allowing objects to move independently of the grid within corridors.</li>
   <li>Possible local achievement system.</li>
-  <li>Additional music tracks for <b>Speedrun</b> and <b>Map Reveal</b> mode.</li>
+  <li>Additional music tracks for <b>Speedrun</b> mode.</li>
   <li>Program documentation.</li>
   <li>Game instruction.</li>
 </ul>
@@ -49,6 +49,12 @@ This project is an updated version of a simple maze generator based on the <b>DF
     <tr>
       <td><b>"Uncovered Mystery"</b></td>
       <td><i>Fog of War</i> Mode</td>
+      <td><b>Magdalena Leśniewska</b></td>
+      <td>MPC Beats</td>
+    </tr>
+    <tr>
+      <td><b>"Discover the Truth"</b></td>
+      <td><i>Map Reveal</i> Mode</td>
       <td><b>Magdalena Leśniewska</b></td>
       <td>MPC Beats</td>
     </tr>
