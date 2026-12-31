@@ -32,21 +32,8 @@ namespace Perfect_maze
         {
             if (!IsFogOfWarMode)
                 return DiscoveredCells[x, y] ? CellVisibility.Visible : CellVisibility.Unexplored;
-
-            // Zwracamy Unexplored dla wszystkiego poza latarnią -> korytarze całkowicie znikają!
             return VisibleCells[x, y] ? CellVisibility.Visible : CellVisibility.Unexplored;
         }
-
-        //public CellVisibility GetVisibility(int x, int y)
-        //{
-        //    if (!IsFogOfWarMode)
-        //        return DiscoveredCells[x, y] ? CellVisibility.Visible : CellVisibility.Unexplored;
-        //    if (VisibleCells[x, y])
-        //        return CellVisibility.Visible;
-        //    if (DiscoveredCells[x, y])
-        //        return CellVisibility.Explored;
-        //    return CellVisibility.Unexplored;
-        //}
 
         public void RevealArea(int posX, int posY, TCell[,] cells)
         {
