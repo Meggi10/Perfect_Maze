@@ -19,6 +19,7 @@ namespace Perfect_maze
         private bool algorithmFlag = false;
         private bool IsGameRunning = true;
         public int score = 0;
+        public TMapMode Mode;
         public Game()
         {
             InitializeComponent();
@@ -32,8 +33,11 @@ namespace Perfect_maze
                 timer2.Stop();
                 label8.Text = "00:00.000";
             };
-            TGameSettings.Soundtrack.Play("Tracks/Project_73.mp3");
-            TGameSettings.Soundtrack.Volume = TGameSettings.IsMuted ? 0f : TGameSettings.SavedVolume;
+            if (TSession.Mode == TSession.Modes.FogOfWar)
+            {
+                TGameSettings.Soundtrack.Play("Tracks/UncoveredMystery.wav");
+                TGameSettings.Soundtrack.Volume = TGameSettings.IsMuted ? 0f : TGameSettings.SavedVolume;
+            }
             tBoard1.PlayerMove += StartGameTimer;
             label10.Text += TSession.PlayerName;
             label13.Text += THelpers.GetDisplayName(TSession.Mode);
