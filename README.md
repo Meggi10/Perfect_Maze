@@ -26,16 +26,40 @@ This project is an updated version of a simple maze generator based on the <b>DF
 <b><h2>Currently under development</h2></b>
 <ul>
   <li>Further improvements and expansion of the <b>Game Rules</b> section.</li>
-  <li>Further UI improvements - preparing game for fullscreen and make UI to look simple and clear.</li>
+  <li>Further UI improvements - fullscreen clearance</li>
   <li>Improving <b>Fog of War</b> mode logic.</li>
-  <li>Improving <b>Speedrun</b> mode.</li>
-  <li>Improving <b>Map Reveal</b> mode.</li>
   <li>Allowing objects to move independently of the grid within corridors.</li>
   <li>Possible local achievement system.</li>
-  <li>Additional music tracks and sound effects.</li>
+  <li>Additional music tracks for <b>Speedrun</b> and <b>Map Reveal</b> mode.</li>
   <li>Program documentation.</li>
   <li>Game instruction.</li>
 </ul>
+
+<h2>🎵 Original Soundtrack</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Track Title</th>
+      <th>In-Game Context</th>
+      <th>Composer</th>
+      <th>Tools / Format</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>"Uncovered Mystery"</b></td>
+      <td><i>Fog of War</i> Mode</td>
+      <td><b>Magdalena Leśniewska</b></td>
+      <td>MPC Beats</td>
+    </tr>
+    <tr>
+      <td><b>"Project73"</b></td>
+      <td>Main Menu</td>
+      <td><b>Maksym Kulchytskyi</b></td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
 
 <h1 align="center"><b>UI & Mechanics</b></h1>
 
@@ -49,6 +73,13 @@ This project is an updated version of a simple maze generator based on the <b>DF
   <img src="Doc/Images/Enter_Player_Name.png" alt="Enter Player Name" width="45%"/>
   <img src="Doc/Images/Mode_Selection.png" alt="Mode" width="45%"/>
   <img src="Doc/Images/Diff_lvls.png" alt="Mode" width="45%"/>
+</p>
+
+<h2><b>Modes</b></h2>
+<p align="center">
+  <img src="Doc/Images/Speedrun.png" alt="Enter Player Name" width="45%"/>
+  <img src="Doc/Images/Map_reveal.png" alt="Mode" width="45%"/>
+  <img src="Doc/Images/Fog_of_war.png" alt="Mode" width="45%"/>
 </p>
 
 <h2><b></b>Difficulty Levels</h2>
