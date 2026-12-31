@@ -15,6 +15,8 @@ namespace Perfect_maze
         public Main_Menu()
         {
             InitializeComponent();
+            TGameSettings.Soundtrack.Play("Tracks/Project_73.mp3");
+            TGameSettings.Soundtrack.Volume = TGameSettings.IsMuted ? 0f : TGameSettings.SavedVolume;
         }
 
         private void Form2_Load(object sender, EventArgs e)
