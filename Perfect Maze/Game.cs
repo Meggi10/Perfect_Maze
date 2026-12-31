@@ -38,6 +38,11 @@ namespace Perfect_maze
                 TGameSettings.Soundtrack.Play("Tracks/UncoveredMystery.wav");
                 TGameSettings.Soundtrack.Volume = TGameSettings.IsMuted ? 0f : TGameSettings.SavedVolume;
             }
+            else if (TSession.Mode == TSession.Modes.MapReveal)
+            {
+                TGameSettings.Soundtrack.Play("Tracks/DiscovertheTruth.wav");
+                TGameSettings.Soundtrack.Volume = TGameSettings.IsMuted ? 0f : TGameSettings.SavedVolume;
+            }
             tBoard1.PlayerMove += StartGameTimer;
             label10.Text += TSession.PlayerName;
             label13.Text += THelpers.GetDisplayName(TSession.Mode);
