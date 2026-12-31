@@ -45,8 +45,7 @@ namespace Perfect_maze
         private readonly GraphicsPath LanternPath;
         private readonly PathGradientBrush LanternBrush;
         private readonly Region FogRegion = new Region();
-        private readonly Color[] FogSurroundColors = { Color.FromArgb(245, 15, 20, 30) };
-        private const float LightRadius = 1.5f;
+        private const float LightRadius = 1.0f;
         public int PathCount;
         public int score = 0;
         public int AnimAlgoritmStep = 0;
